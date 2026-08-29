@@ -1,0 +1,369 @@
+:root {
+  --bg-dark: #040814;
+  --card-bg: rgba(6, 18, 38, 0.45);
+  --card-border: rgba(56, 189, 248, 0.15);
+  --card-hover-border: rgba(56, 189, 248, 0.4);
+  
+  --primary-blue: #2563eb;
+  --bright-cyan: #38bdf8;
+  --neon-blue: #00d2ff;
+  --deep-blue: #1d4ed8;
+  --indigo-accent: #4f46e5;
+  --ice-blue: #e0f2fe;
+  
+  --text-main: #f0f9ff;
+  --text-muted: #94a3b8;
+  
+  --font-family: 'Pretendard', 'Outfit', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+/* Ambient Blue Glow Orbs */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  opacity: 0.55;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: floatOrb 20s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #1d4ed8 0%, rgba(29, 78, 216, 0) 70%);
+  top: 5%;
+  left: 10%;
+}
+
+.orb-2 {
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, #0284c7 0%, rgba(2, 132, 199, 0) 70%);
+  bottom: 5%;
+  right: 10%;
+  animation-delay: -7s;
+  animation-duration: 24s;
+}
+
+.orb-3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #00f2fe 0%, rgba(0, 242, 254, 0) 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -14s;
+  animation-duration: 28s;
+  opacity: 0.25;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(50px, -70px) scale(1.15);
+  }
+  100% {
+    transform: translate(-60px, 50px) scale(0.9);
+  }
+}
+
+/* Futuristic Tech Grid Pattern with Blue Tint */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+}
+
+/* Cursor Dynamic Blue Spotlight */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(29, 78, 216, 0.06) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* Main Container */
+.container {
+  position: relative;
+  z-index: 10;
+  padding: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Premium Glassmorphism Card (Deep Blue Tinted) */
+.card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--card-border);
+  border-radius: 32px;
+  padding: 64px 72px;
+  text-align: center;
+  box-shadow: 
+    0 25px 60px rgba(2, 6, 23, 0.7),
+    0 0 50px rgba(14, 165, 233, 0.12),
+    0 0 0 1px rgba(56, 189, 248, 0.1),
+    inset 0 1px 2px rgba(224, 242, 254, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 780px;
+  width: 100%;
+  transform: translateY(0);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: cardEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card:hover {
+  border-color: var(--card-hover-border);
+  box-shadow: 
+    0 35px 80px rgba(2, 6, 23, 0.8),
+    0 0 70px rgba(56, 189, 248, 0.25),
+    0 0 20px rgba(37, 99, 235, 0.3),
+    inset 0 1px 3px rgba(224, 242, 254, 0.35);
+  transform: translateY(-5px) scale(1.01);
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Futuristic Blue Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bright-cyan);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.2);
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+  transform: scale(1.05);
+}
+
+.badge-icon {
+  font-size: 1.1rem;
+}
+
+/* Large, Bold Blue Typography */
+.main-title {
+  font-size: clamp(3.2rem, 7.5vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #38bdf8 0%,
+    #60a5fa 25%,
+    #ffffff 50%,
+    #38bdf8 70%,
+    #1d4ed8 100%
+  );
+  background-size: 250% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: blueShine 5s linear infinite;
+  display: inline-block;
+  filter: 
+    drop-shadow(0 0 35px rgba(56, 189, 248, 0.55))
+    drop-shadow(0 4px 16px rgba(29, 78, 216, 0.4));
+}
+
+@keyframes blueShine {
+  0% {
+    background-position: 250% center;
+  }
+  100% {
+    background-position: -250% center;
+  }
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #93c5fd;
+  line-height: 1.6;
+  max-width: 520px;
+  opacity: 0.9;
+  transition: all 0.4s ease;
+}
+
+/* Action Button (Electric Blue Theme) */
+.action-wrapper {
+  margin-top: 8px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 36px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+}
+
+.btn-sparkle {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid rgba(186, 230, 253, 0.3);
+  box-shadow: 
+    0 6px 25px rgba(37, 99, 235, 0.5),
+    0 0 20px rgba(56, 189, 248, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.btn-sparkle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transition: 0.6s;
+}
+
+.btn-sparkle:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 50%, #2563eb 100%);
+  box-shadow: 
+    0 10px 35px rgba(2, 132, 199, 0.6),
+    0 0 35px rgba(56, 189, 248, 0.7),
+    inset 0 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+.btn-sparkle:hover::before {
+  left: 100%;
+}
+
+.btn-sparkle:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover .btn-icon {
+  transform: rotate(20deg) scale(1.25);
+}
+
+/* Canvas for background particles */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card {
+    padding: 48px 28px;
+    border-radius: 26px;
+    gap: 20px;
+  }
+  
+  .main-title {
+    font-size: 2.8rem;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+  }
+  
+  .btn {
+    padding: 14px 28px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2.2rem;
+  }
+  
+  .card {
+    padding: 36px 20px;
+  }
+}

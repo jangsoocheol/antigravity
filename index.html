@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 첫 번째 아이디어</title>
+  <meta name="description" content="모든 위대한 여정의 시작, 내 첫 번째 아이디어">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Pretendard:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+  <div class="grid-overlay"></div>
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <main class="container">
+    <div class="card" id="idea-card">
+      <div class="badge" id="badge">
+        <span class="badge-icon">⚡</span>
+        <span class="badge-text">Idea 01</span>
+      </div>
+
+      <h1 class="main-title" id="main-title">
+        <span class="shimmer-text">내 첫 번째 아이디어</span>
+      </h1>
+
+      <p class="subtitle" id="subtitle">
+        모든 위대한 여정은 작은 생각 하나에서 시작됩니다.
+      </p>
+
+      <div class="action-wrapper">
+        <button class="btn btn-sparkle" id="btn-sparkle" aria-label="아이디어에 빛 더하기">
+          <span class="btn-icon">💡</span>
+          <span class="btn-text">아이디어 밝히기</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
