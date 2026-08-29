@@ -137,43 +137,84 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   animate();
 
-  // Click celebration effect
-  const sparkleBtn = document.getElementById('btn-sparkle');
-  const subtitles = [
-    "작은 스파크가 거대한 혁신을 만듭니다. ✨",
-    "상상하는 모든 것이 곧 현실이 됩니다. 🚀",
-    "오늘 떠오른 영감이 세상을 바꿀 수 있습니다. 💡",
-    "당신의 첫걸음을 힘차게 응원합니다! 🌟",
-    "가장 빛나는 아이디어는 지금부터 시작됩니다. 🔮"
+  // Click celebration effect & sentence change (4 candidates)
+  const nextBtn = document.getElementById('btn-next') || document.getElementById('btn-sparkle');
+  
+  const sentences = [
+    {
+      title: "오늘도 힘내세요!",
+      subtitle: "모든 위대한 여정은 작은 생각 하나에서 시작됩니다. 💡",
+      badge: "01 / 04",
+      icon: "⚡"
+    },
+    {
+      title: "오늘도 해냈어요!",
+      subtitle: "스스로를 믿고 끝까지 해낸 당신이 정말 자랑스럽습니다. 🏆",
+      badge: "02 / 04",
+      icon: "🎉"
+    },
+    {
+      title: "조금씩 나아지고 있어요.",
+      subtitle: "어제보다 한 걸음 더 성장한 당신의 속도가 가장 완벽합니다. 🌱",
+      badge: "03 / 04",
+      icon: "✨"
+    },
+    {
+      title: "이대로 계속 가봅시다.",
+      subtitle: "포기하지 않는 당신의 발걸음에 찬란한 내일이 기다립니다. 🚀",
+      badge: "04 / 04",
+      icon: "🔥"
+    }
   ];
-  let subIndex = 0;
+  let currentIndex = 0;
 
-  if (sparkleBtn) {
-    sparkleBtn.addEventListener('click', (e) => {
-      const rect = sparkleBtn.getBoundingClientRect();
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      const rect = nextBtn.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      createBurst(centerX, centerY, 40);
+      createBurst(centerX, centerY, 45);
 
-      // Change subtitle inspiraton
-      subIndex = (subIndex + 1) % subtitles.length;
+      // Cycle through 4 sentence candidates
+      currentIndex = (currentIndex + 1) % sentences.length;
+      const current = sentences[currentIndex];
+
+      const shimmerTitle = document.querySelector('#main-title .shimmer-text') || document.getElementById('main-title');
       const subtitle = document.getElementById('subtitle');
+      const badgeText = document.querySelector('#badge .badge-text');
+      const badgeIcon = document.querySelector('#badge .badge-icon');
+
+      // Smooth fade out
+      if (shimmerTitle) {
+        shimmerTitle.style.opacity = '0';
+        shimmerTitle.style.transform = 'translateY(-8px) scale(0.97)';
+      }
       if (subtitle) {
         subtitle.style.opacity = '0';
-        subtitle.style.transform = 'translateY(6px)';
-        setTimeout(() => {
-          subtitle.textContent = subtitles[subIndex];
-          subtitle.style.transition = 'all 0.4s ease';
+        subtitle.style.transform = 'translateY(8px)';
+      }
+
+      // Update text and smooth fade in
+      setTimeout(() => {
+        if (shimmerTitle) {
+          shimmerTitle.textContent = current.title;
+          shimmerTitle.style.opacity = '1';
+          shimmerTitle.style.transform = 'translateY(0) scale(1)';
+        }
+        if (subtitle) {
+          subtitle.textContent = current.subtitle;
           subtitle.style.opacity = '1';
           subtitle.style.transform = 'translateY(0)';
-        }, 200);
-      }
+        }
+        if (badgeText) badgeText.textContent = current.badge;
+        if (badgeIcon) badgeIcon.textContent = current.icon;
+      }, 180);
     });
   }
 
-  // Click anywhere to burst subtle sparkles
+  // Click anywhere else to burst subtle sparkles
   window.addEventListener('click', (e) => {
-    if (e.target.closest('#btn-sparkle')) return;
+    if (e.target.closest('#btn-next') || e.target.closest('#btn-sparkle')) return;
     createBurst(e.clientX, e.clientY, 15);
   });
 });
